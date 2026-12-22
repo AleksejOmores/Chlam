@@ -1,0 +1,26 @@
+# Резервная облачная сборка APK через GitLab CI (если GitHub недоступен)
+image: ghcr.io/cirruslabs/android-sdk:34
+
+stages:
+  - build
+
+build_debug_apk:
+  stage: build
+  variables:
+    GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  before_script:
+    - yes | sdkmanager --licenses > /dev/null || true
+    - sdkmanager "platforms;android-34" "build-tools;34.0.0"
+    - apt-get update -y && apt-get install -y wget unzip > /dev/null
+    - wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip -O /tmp/gradle.zip
+    - unzip -q /tmp/gradle.zip -d /opt
+    - export PATH="/opt/gradle-8.7/bin:$PATH"
+  script:
+    - export PATH="/opt/gradle-8.7/bin:$PATH"
+    - cd android-app
+    - gradle assembleDebug --no-daemon --stacktrace
+  artifacts:
+    name: "PhoneShieldGuard-debug-apk"
+    paths:
+      - android-app/app/build/outputs/apk/debug/app-debug.apk
+    expire_in: 30 days

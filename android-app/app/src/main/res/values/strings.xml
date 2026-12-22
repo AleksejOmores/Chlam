@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">PhoneShield Guard</string>
+    <string name="device_admin_label">PhoneShield Защита (Device Owner)</string>
+    <string name="notif_channel">Локальная защита PhoneShield</string>
+    <string name="btn_enable">Включить защиту</string>
+    <string name="btn_disable">Отключить защиту</string>
+    <string name="mode_selective">Выборочная блокировка (Ассистент + удалённый доступ)</string>
+    <string name="mode_isolation">Полная изоляция (заблокировать весь трафик телефона)</string>
+</resources>
