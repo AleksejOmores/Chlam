@@ -632,7 +632,7 @@ class MainActivity : AppCompatActivity() {
                 text = app.reasons.take(3).joinToString(", ")
                 textSize = 11.5f
                 maxLines = 2
-                ellipsize = android.text.TextUtils.END
+                ellipsize = android.text.TextUtils.TruncateAt.END
                 setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_secondary))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
